@@ -1,0 +1,356 @@
+---
+const features = [
+  {
+    name: "Instant Setup",
+    aleforge: "check",
+    abc: "cross",
+    xyz: "warning",
+  },
+  {
+    name: "DDoS Protection",
+    aleforge: "check",
+    abc: "check",
+    xyz: "check",
+  },
+  {
+    name: "Unlimited Player Slots",
+    aleforge: "check",
+    abc: "cross",
+    xyz: "cross",
+  },
+  {
+    name: "NVMe SSD Storage",
+    aleforge: "check",
+    abc: "warning",
+    xyz: "cross",
+  },
+  {
+    name: "Global Server Locations",
+    aleforge: "9+",
+    abc: "4",
+    xyz: "3",
+    type: "location",
+  },
+  {
+    name: "24/7 Expert Support",
+    aleforge: "check",
+    abc: "check",
+    xyz: "warning",
+  },
+  {
+    name: "Starting Price",
+    aleforge: "$ 5.00/GB",
+    abc: "$ 7.00/GB",
+    xyz: "$ 8.04/GB",
+    type: "text",
+  },
+];
+---
+
+<section class="py-2 bg-[#090A13]">
+  <div class="container mx-auto px-6">
+    <!-- Header -->
+    <div class="text-center mb-16 max-w-5xl mx-auto">
+      <h1 class="text-4xl md:text-4xl font-medium text-white mb-3">
+        See Why AleForge Leads The Game
+      </h1>
+      <p class="text-gray-400 text-lg mb-1">
+        Compare AleForge With Other Hosting Providers And Discover Why
+      </p>
+      <p class="text-gray-400 text-lg">
+        Thousands Of Gamers Trust Us For Speed, Uptime, And Unmatched Value.
+      </p>
+    </div>
+
+    <!-- Comparison Table -->
+    <div
+      class="bg-[#505265]/10 rounded-3xl p-8 md:p-12 border border-white/5 max-w-6xl mx-auto"
+    >
+      <!-- Table Header -->
+      <div class="grid grid-cols-4 gap-4 mb-8 border-b border-white/5 pb-6">
+        <div class="text-2xl font-bold text-white flex items-center">
+          Feature
+        </div>
+        <div
+          class="text-2xl pl-30 font-bold text-white flex items-center gap-2"
+        >
+          AleForge
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="text-gray-500"
+            ><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"
+            ></path><path d="M12 8h.01"></path></svg
+          >
+        </div>
+        <div
+          class="text-2xl pl-20 font-bold text-white flex items-center gap-2"
+        >
+          ABC
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="text-gray-500"
+            ><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"
+            ></path><path d="M12 8h.01"></path></svg
+          >
+        </div>
+        <div
+          class="text-2xl pl-20 font-bold text-white flex items-center gap-2"
+        >
+          XYZ
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="text-gray-500"
+            ><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"
+            ></path><path d="M12 8h.01"></path></svg
+          >
+        </div>
+      </div>
+
+      <!-- Table Body -->
+      <div class="space-y-6">
+        {
+          features.map((feature) => (
+            <div class="grid grid-cols-4 gap-8 items-center border-b border-white/5 pb-6 last:border-0 last:pb-0">
+              <div class="text-white font-medium text-xl">{feature.name}</div>
+
+              {/* AleForge Column */}
+              <div class="text-white pl-30">
+                {feature.type === "text" ? (
+                  <span class="font-medium">{feature.aleforge}</span>
+                ) : feature.type === "location" ? (
+                  <div class="flex items-center gap-2">
+                    <span class="text-xl">🌍</span> {feature.aleforge}
+                  </div>
+                ) : feature.aleforge === "check" ? (
+                  <div class="w-6 h-6 rounded bg-green-600 flex items-center justify-center">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="3"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="text-white"
+                    >
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  </div>
+                ) : feature.aleforge === "cross" ? (
+                  <div class="w-6 h-6 rounded flex items-center justify-center">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="3"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="text-red-600"
+                    >
+                      <line x1="18" y1="6" x2="6" y2="18" />
+                      <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                  </div>
+                ) : (
+                  <div class="w-6 h-6 rounded flex items-center justify-center">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="3"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="text-yellow-500"
+                    >
+                      <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+                      <line x1="12" y1="9" x2="12" y2="13" />
+                      <line x1="12" y1="17" x2="12.01" y2="17" />
+                    </svg>
+                  </div>
+                )}
+              </div>
+
+              {/* ABC Column */}
+              <div class="text-white pl-20">
+                {feature.type === "text" ? (
+                  <span class="font-medium">{feature.abc}</span>
+                ) : feature.type === "location" ? (
+                  <div class="flex items-center gap-2">
+                    <span class="text-xl">🌍</span> {feature.abc}
+                  </div>
+                ) : feature.abc === "check" ? (
+                  <div class="w-6 h-6 rounded bg-green-600 flex items-center justify-center">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="3"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="text-white"
+                    >
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  </div>
+                ) : feature.abc === "cross" ? (
+                  <div class="w-6 h-6 rounded flex items-center justify-center">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="3"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="text-red-600"
+                    >
+                      <line x1="18" y1="6" x2="6" y2="18" />
+                      <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                  </div>
+                ) : (
+                  <div class="w-6 h-6 rounded flex items-center justify-center">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="3"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="text-yellow-500"
+                    >
+                      <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+                      <line x1="12" y1="9" x2="12" y2="13" />
+                      <line x1="12" y1="17" x2="12.01" y2="17" />
+                    </svg>
+                  </div>
+                )}
+              </div>
+
+              {/* XYZ Column */}
+              <div class="text-white pl-20">
+                {feature.type === "text" ? (
+                  <span class="font-medium">{feature.xyz}</span>
+                ) : feature.type === "location" ? (
+                  <div class="flex items-center gap-2">
+                    <span class="text-xl">🌍</span> {feature.xyz}
+                  </div>
+                ) : feature.xyz === "check" ? (
+                  <div class="w-6 h-6 rounded bg-green-600 flex items-center justify-center">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="3"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="text-white"
+                    >
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  </div>
+                ) : feature.xyz === "cross" ? (
+                  <div class="w-6 h-6 rounded flex items-center justify-center">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="3"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="text-red-600"
+                    >
+                      <line x1="18" y1="6" x2="6" y2="18" />
+                      <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                  </div>
+                ) : (
+                  <div class="w-6 h-6 rounded flex items-center justify-center">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="3"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="text-yellow-500"
+                    >
+                      <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+                      <line x1="12" y1="9" x2="12" y2="13" />
+                      <line x1="12" y1="17" x2="12.01" y2="17" />
+                    </svg>
+                  </div>
+                )}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Footer Action -->
+    <div
+      class="max-w-6xl mx-auto mt-7 flex flex-col md:flex-row items-center justify-between gap-6"
+    >
+      <p class="text-gray-400 text-md max-w-md text-center md:text-left">
+        Host Over 20 Games Instantly With AleForge, Powered By High-Performance
+        Hardware And 24/7 Expert Support.
+      </p>
+      <a
+        href="#"
+        class="px-8 py-3 rounded-full bg-theme hover:bg-blue-500 text-white text-sm font-bold transition-all shadow-lg"
+      >
+        Start Your Server
+      </a>
+    </div>
+  </div>
+</section>

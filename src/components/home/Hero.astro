@@ -1,0 +1,393 @@
+---
+const games = [
+  {
+    name: "Palworld",
+    image:
+      "https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=500&auto=format&fit=crop",
+    description:
+      "Our Palworld Server Hosting Plans Begin At $1.99/GB, Letting You Explore, Battle, And Build Without Lag Holding You Back.",
+    price: "$1.99/GB",
+  },
+  {
+    name: "Minecraft",
+    image:
+      "https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=500&auto=format&fit=crop",
+    description:
+      "Create, explore, and survive in your own Minecraft world with our high-performance servers starting at just $4.99/month.",
+    price: "$4.99/mo",
+  },
+  {
+    name: "Rust",
+    image:
+      "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?q=80&w=500&auto=format&fit=crop",
+    description:
+      "Survive the harsh environment and other players with our optimized Rust servers. Starting at $9.99/month.",
+    price: "$9.99/mo",
+  },
+  {
+    name: "ARK",
+    image:
+      "https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=500&auto=format&fit=crop",
+    description:
+      "Tame dinosaurs and build your base with our powerful ARK: Survival Evolved servers. From $12.99/month.",
+    price: "$12.99/mo",
+  },
+  {
+    name: "Valheim",
+    image:
+      "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?q=80&w=500&auto=format&fit=crop",
+    description:
+      "Explore the Norse mythology-inspired world with friends on our dedicated Valheim servers. Starting at $7.99/month.",
+    price: "$7.99/mo",
+  },
+];
+---
+
+<section
+  class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden min-h-screen flex items-center"
+>
+  <!-- Background Image/Texture -->
+  <div class="absolute inset-0 z-0">
+    <img
+      src="/images/First-Background.png"
+      alt="Background"
+      class="absolute inset-0 w-full h-full object-cover z-0"
+    />
+    <div class="absolute inset-0"></div>
+    <div class="absolute inset-0"></div>
+  </div>
+
+  <div class="container mx-auto px-6 relative z-30">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <!-- Left Content -->
+      <div class="max-w-2xl">
+        <!-- Badge -->
+        <div
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-[#2B303B] border border-white/5 mb-8"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="text-theme"
+            ><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg
+          >
+          <span class="text-sm font-medium text-gray-300"
+            >Reliable & Affordable Servers</span
+          >
+        </div>
+
+        <h1
+          class="text-5xl lg:text-6xl font-bold tracking-tight text-white mb-6 leading-[1.1]"
+        >
+          Forge Your World <br />
+          With Powerful Game <br />
+          Server Hosting
+        </h1>
+
+        <p class="text-xl text-gray-400 mb-10">
+          Servers Starting From <span
+            class="text-white font-bold underline decoration-white decoration-1 underline-offset-4"
+            >Just $4.99/Month</span
+          >
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-start gap-8 mb-16">
+          <a
+            href="#"
+            class="group flex items-center gap-4 text-white text-lg font-medium hover:text-theme transition-colors"
+          >
+            View All Plan
+            <div
+              class="w-10 h-10 rounded-full bg-theme flex items-center justify-center group-hover:opacity-80 transition-all shadow-[0_0_15px_rgba(var(--theme-color-rgb),0.5)]"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                ><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg
+              >
+            </div>
+          </a>
+          <a
+            href="#"
+            class="group flex items-center gap-4 text-white text-lg font-medium hover:text-theme transition-colors"
+          >
+            Explore Features
+            <div
+              class="w-10 h-10 rounded-full bg-theme flex items-center justify-center group-hover:opacity-80 transition-all shadow-[0_0_15px_rgba(var(--theme-color-rgb),0.5)]"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                ><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg
+              >
+            </div>
+          </a>
+        </div>
+
+        <!-- Trustpilot -->
+        <div class="flex items-center gap-6">
+          <div class="flex flex-col">
+            <span class="text-sm font-medium text-white mb-1">Excellent</span>
+            <div class="flex gap-1">
+              {
+                [1, 2, 3, 4, 5].map(() => (
+                  <div class="w-8 h-8 bg-[#00b67a] flex items-center justify-center rounded-sm">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="white"
+                      stroke="none"
+                    >
+                      <path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                    </svg>
+                  </div>
+                ))
+              }
+            </div>
+            <span class="text-xs text-gray-400 mt-1"
+              >Based on <span class="font-bold text-white">456 reviews</span
+              ></span
+            >
+          </div>
+        </div>
+        <div class="flex items-center pt-2">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="28"
+            height="28"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="text-[#00b67a]"
+            ><path
+              d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"
+            ></path></svg
+          >
+          <span class="font-bold text-white text-lg">Trustpilot</span>
+        </div>
+      </div>
+
+      <!-- Right Content (Carousel Card) -->
+      <div class="relative lg:ml-auto w-full max-w-2xl">
+        <!-- Window Controls -->
+        <div class="absolute -top-6 left-4 flex gap-2 z-40">
+          <div class="w-3 h-3 rounded-full bg-red-500"></div>
+          <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+          <div class="w-3 h-3 rounded-full bg-green-500"></div>
+        </div>
+
+        <!-- Main Card -->
+        <div
+          id="carousel-container"
+          class="relative rounded-3xl border border-white/10 overflow-hidden shadow-2xl"
+        >
+          <!-- Glow Effect -->
+          <div
+            class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-64 bg-[rgba(var(--theme-color-rgb),0.1)] blur-[80px] pointer-events-none"
+          >
+          </div>
+
+          <div class="p-8 pt-12 text-center relative z-10">
+            <!-- Carousel Images -->
+            <div
+              class="flex items-center justify-center gap-4 mb-8 h-60 relative"
+            >
+              <!-- Left Image -->
+              <div
+                id="left-card"
+                class="w-24 h-32 rounded-lg overflow-hidden opacity-40 scale-90 border border-white/10 transition-all duration-500"
+              >
+                <img
+                  id="left-img"
+                  src={games[4].image}
+                  alt={games[4].name}
+                  class="w-full h-60 object-cover grayscale"
+                />
+              </div>
+
+              <!-- Center Image (Active) -->
+              <div
+                id="center-card"
+                class="w-60 h-60 rounded-xl overflow-hidden shadow-[0_0_30px_rgba(var(--theme-color-rgb),0.3)] border-2 border-[rgba(var(--theme-color-rgb),0.5)] relative z-20 transform scale-110 transition-all duration-500"
+              >
+                <img
+                  id="center-img"
+                  src={games[0].image}
+                  alt={games[0].name}
+                  class="w-full h-full object-cover"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"
+                >
+                </div>
+                <div class="absolute bottom-2 left-0 right-0 text-center">
+                  <span
+                    id="center-name"
+                    class="text-xs font-bold text-white uppercase tracking-wider"
+                    >{games[0].name}</span
+                  >
+                </div>
+              </div>
+
+              <!-- Right Image -->
+              <div
+                id="right-card"
+                class="w-60 h-70 rounded-lg overflow-hidden opacity-40 scale-90 border border-white/10 transition-all duration-500"
+              >
+                <img
+                  id="right-img"
+                  src={games[1].image}
+                  alt={games[1].name}
+                  class="w-full h-full object-cover grayscale"
+                />
+              </div>
+            </div>
+
+            <!-- Dots -->
+            <div class="flex justify-center gap-2 mb-6" id="dots-container">
+              {
+                games.map((_, index) => (
+                  <div
+                    class={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${index === 0 ? "bg-theme" : "bg-white/20"}`}
+                    data-dot-index={index}
+                  />
+                ))
+              }
+            </div>
+
+            <h3
+              id="game-title"
+              class="text-2xl font-bold text-white mb-3 transition-opacity duration-300"
+            >
+              {games[0].name}
+            </h3>
+            <p
+              id="game-description"
+              class="text-sm text-gray-400 mb-8 leading-relaxed transition-opacity duration-300"
+            >
+              {games[0].description}
+            </p>
+
+            <a
+              href="#"
+              class="inline-block px-8 py-3 rounded-full border border-white/20 hover:bg-white/5 text-white text-sm font-medium transition-all"
+            >
+              Discover Plan
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ games }}>
+  let currentIndex = 0;
+  let autoplayInterval;
+  let isPaused = false;
+
+  const leftImg = document.getElementById("left-img");
+  const centerImg = document.getElementById("center-img");
+  const rightImg = document.getElementById("right-img");
+  const centerName = document.getElementById("center-name");
+  const gameTitle = document.getElementById("game-title");
+  const gameDescription = document.getElementById("game-description");
+  const dotsContainer = document.getElementById("dots-container");
+  const carouselContainer = document.getElementById("carousel-container");
+
+  function getGameIndex(offset) {
+    return (currentIndex + offset + games.length) % games.length;
+  }
+
+  function updateCarousel() {
+    const leftIndex = getGameIndex(-1);
+    const centerIndex = currentIndex;
+    const rightIndex = getGameIndex(1);
+
+    // Update images
+    if (leftImg) leftImg.src = games[leftIndex].image;
+    if (leftImg) leftImg.alt = games[leftIndex].name;
+
+    if (centerImg) centerImg.src = games[centerIndex].image;
+    if (centerImg) centerImg.alt = games[centerIndex].name;
+
+    if (rightImg) rightImg.src = games[rightIndex].image;
+    if (rightImg) rightImg.alt = games[rightIndex].name;
+
+    // Update text content
+    if (centerName) centerName.textContent = games[centerIndex].name;
+    if (gameTitle) gameTitle.textContent = games[centerIndex].name;
+    if (gameDescription)
+      gameDescription.textContent = games[centerIndex].description;
+
+    // Update dots
+    const dots = dotsContainer?.querySelectorAll("[data-dot-index]");
+    dots?.forEach((dot, index) => {
+      if (index === centerIndex) {
+        dot.classList.remove("bg-white/20");
+        dot.classList.add("bg-theme");
+      } else {
+        dot.classList.remove("bg-theme");
+        dot.classList.add("bg-white/20");
+      }
+    });
+  }
+
+  function nextSlide() {
+    if (!isPaused) {
+      currentIndex = (currentIndex + 1) % games.length;
+      updateCarousel();
+    }
+  }
+
+  function startAutoplay() {
+    autoplayInterval = setInterval(nextSlide, 2000); // Change every 4 seconds
+  }
+
+  function stopAutoplay() {
+    if (autoplayInterval) {
+      clearInterval(autoplayInterval);
+    }
+  }
+
+  // Pause on hover
+  carouselContainer?.addEventListener("mouseenter", () => {
+    isPaused = true;
+  });
+
+  carouselContainer?.addEventListener("mouseleave", () => {
+    isPaused = false;
+  });
+
+  // Start autoplay when page loads
+  startAutoplay();
+
+  // Cleanup on page unload
+  window.addEventListener("beforeunload", stopAutoplay);
+</script>

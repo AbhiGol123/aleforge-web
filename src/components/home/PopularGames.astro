@@ -1,0 +1,78 @@
+---
+const games = [
+  {
+    title: "Minecraft",
+    price: "$1.00 / Slot",
+    image: "/images/Minecraft.png",
+    large: true
+  },
+  {
+    title: "7 Days To Die (Pc)",
+    price: "$1.50 / Slot",
+    image: "/images/7 day to die.png",
+    large: true
+  },
+  {
+    title: "Palworld",
+    price: "$1.60 / Slot",
+    image: "/images/palworld.png",
+    large: false
+  },
+  {
+    title: "Rust (Pc Edition)",
+    price: "$1.30 / Slot",
+    image: "/images/rust.png",
+    large: false
+  },
+  {
+    title: "Starbound",
+    price: "$1.10 / Slot",
+    image: "/images/Starbound.png",
+    large: false
+  }
+];
+---
+
+<section class="py-10 relative z-10">
+  <div class="container mx-auto px-6">
+    <!-- Header -->
+    <div class="text-center mb-16 max-w-3xl mx-auto">
+      <h1 class="text-5xl font-semibold text-white mb-4">Discover Trending Games</h1>
+      <p class="text-gray-400 text-xl mb-2">
+        Check Out Some Of The Most Popular Game Servers You Can Instantly Deploy
+      </p>
+      <p class="text-gray-400 text-xl">
+        With AleForge. <span class="text-blue-500 font-medium">Hosting Plans Start At Just $X.XX Per Slot.</span>
+      </p>
+    </div>
+
+    <!-- Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6">
+      {games.map((game, index) => (
+        <div class={`group relative bg-[#191A2B]/20 rounded-[20px] overflow-hidden border border-white/10 hover:border-blue-500/30 transition-all duration-300 ${index < 2 ? 'lg:col-span-3' : 'lg:col-span-2'}`}>
+          <!-- Image -->
+          <div class="p-4 pb-0">
+            <div class="rounded-xl overflow-hidden h-56 relative">
+              <img 
+                src={game.image} 
+                alt={game.title} 
+                class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+          </div>
+
+          <!-- Content -->
+          <div class="px-6 pb-6 pt-4">
+            <h3 class="text-2xl font-semibold text-white/100 mb-1">{game.title}</h3>
+            <p class="text-md text-gray-400 mb-3">
+              Starting At: <span class="text-blue-500">{game.price}</span>
+            </p>
+            <a href="#" class="inline-block px-6 py-2 rounded-full bg-[#1E232F] hover:bg-[#2a3040] text-gray-300 hover:text-white text-md font-medium transition-all border border-white/5">
+              Order Now
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

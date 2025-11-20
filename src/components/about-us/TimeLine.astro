@@ -1,0 +1,200 @@
+---
+// TimelineSection.astro
+
+const years = [
+    { id: 1, number: "01", year: "2018", status: "completed" },
+    { id: 2, number: "02", year: "2019", status: "active" },
+    { id: 3, number: "03", year: "2020", status: "inactive" },
+    { id: 4, number: "04", year: "2021", status: "inactive" },
+    { id: 5, number: "05", year: "2022", status: "inactive" },
+    { id: 6, number: "06", year: "2023", status: "inactive" },
+    { id: 7, number: "07", year: "2024", status: "inactive" },
+    { id: 8, number: "08", year: "2025", status: "inactive" },
+];
+
+const cards = [
+    {
+        title: "Growth",
+        desc: "Reached 100 Customers.",
+        date: "February 2019",
+    },
+    {
+        title: "Service Upgrade",
+        desc: "Upgraded all servers to 1 Gbps (Minimum of 1 GBps symmetrical connection).",
+        date: "April 2019",
+    },
+    {
+        title: "Expand Location",
+        desc: "New Location in Virginia (Expanded locations to the east coast).",
+        date: "August",
+    },
+];
+---
+
+<section class="relative py-20 z-10">
+    <div class="container mx-auto px-6 relative z-10">
+        <!-- Header -->
+        <div class="text-center mb-16">
+            <p class="text-sm tracking-[0.2em] text-gray-400 uppercase mb-4">
+                TIMELINE
+            </p>
+            <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">
+                The Evolution Of AleForge
+            </h2>
+            <p class="text-gray-400 text-lg max-w-3xl mx-auto">
+                A Look Back At The Milestones That Shaped AleForge Into A
+                Trusted Game Hosting Platform — Driven By Technology, Speed, And
+                The Gaming Community We Serve.
+            </p>
+        </div>
+
+        <!-- Timeline Navigation -->
+        <div class="relative mb-16">
+            <!-- Timeline Items Container -->
+            <div
+                class="relative z-10 flex justify-between items-center max-w-7xl mx-auto px-4"
+            >
+                <!-- Base Timeline Track -->
+                <div
+                    class="absolute top-1/2 w-[96%] h-[4px] bg-white/10 -translate-y-1/2 z-0 hidden md:block"
+                >
+                </div>
+
+                <!-- Blue Connecting Line (Manual placement for this specific state) -->
+                <!-- Connects 2018 to 2019 -->
+                <div
+                    class="absolute top-1/2 left-[8%] w-[15%] h-[4px] bg-theme -translate-y-1/2 z-0 hidden md:block"
+                >
+                </div>
+
+                {
+                    years.map((item) => (
+                        <div class="flex flex-col items-center group cursor-pointer relative z-10">
+                            <div
+                                class={`
+                  relative flex flex-col items-center justify-center rounded-[2rem] transition-all duration-300
+                  ${
+                      item.status === "active"
+                          ? "w-32 h-16 bg-theme shadow-[0_0_20px_rgba(9,116,225,0.4)] scale-110 z-20"
+                          : item.status === "completed"
+                            ? "w-28 h-14 bg-theme z-10"
+                            : "w-28 h-14 bg-[#1A1D24] border border-white/5 hover:border-white/20 hover:bg-[#232730] z-10"
+                  }
+                `}
+                            >
+                                <span
+                                    class={`text-xs mb-0.5 ${item.status === "inactive" ? "text-gray-500" : "text-blue-100"}`}
+                                >
+                                    {item.number}
+                                </span>
+                                <span
+                                    class={`text-lg font-bold ${item.status === "inactive" ? "text-gray-300" : "text-white"}`}
+                                >
+                                    {item.year}
+                                </span>
+                            </div>
+                        </div>
+                    ))
+                }
+            </div>
+        </div>
+
+        <!-- Content Section -->
+        <div class="max-w-7xl mx-auto">
+            <!-- Section Header & Controls -->
+            <div
+                class="flex flex-col md:flex-row justify-between items-end mb-8 gap-10"
+            >
+                <div>
+                    <h3 class="text-3xl font-bold text-white mb-2">
+                        Year of Initial Growth & Infrastructure Upgrade
+                    </h3>
+                    <p class="text-[#DDDDDD] uppercase tracking-wider">
+                        SINCE :2019
+                    </p>
+                </div>
+
+                <!-- Navigation Controls -->
+                <div
+                    class="flex items-center gap-4 bg-[#1A1D24] rounded-full px-4 py-2 border border-white/5"
+                >
+                    <button
+                        class="text-gray-400 hover:text-white transition-colors"
+                    >
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            ><path d="m15 18-6-6 6-6"></path></svg
+                        >
+                    </button>
+                    <span class="text-sm text-gray-300 font-medium">3/3</span>
+                    <button
+                        class="text-gray-400 hover:text-white transition-colors"
+                    >
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            ><path d="m9 18 6-6-6-6"></path></svg
+                        >
+                    </button>
+                </div>
+            </div>
+
+            <!-- Cards Grid -->
+            <div class="grid md:grid-cols-3 gap-6">
+                {
+                    cards.map((card) => (
+                        <div class="bg-[#13161C]/80 backdrop-blur-sm border border-white/5 rounded-2xl p-8 hover:border-white/10 transition-all duration-300 group">
+                            <h4 class="text-xl font-bold text-white mb-3 group-hover:text-[#0974E1] transition-colors">
+                                {card.title}
+                            </h4>
+                            <p class="text-[#DDDDDD] text-md leading-relaxed mb-8 min-h-[40px]">
+                                {card.desc}
+                            </p>
+                            <div class="flex items-center gap-2 text-[#DDDDDD] text-md border-t border-white/5 pt-4">
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="14"
+                                    height="14"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                >
+                                    <rect
+                                        width="18"
+                                        height="18"
+                                        x="3"
+                                        y="4"
+                                        rx="2"
+                                        ry="2"
+                                    />
+                                    <line x1="16" x2="16" y1="2" y2="6" />
+                                    <line x1="8" x2="8" y1="2" y2="6" />
+                                    <line x1="3" x2="21" y1="10" y2="10" />
+                                </svg>
+                                <span>{card.date}</span>
+                            </div>
+                        </div>
+                    ))
+                }
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,162 @@
+---
+
+---
+
+<section class="py-24 relative z-10">
+  <!-- Background glow effect -->
+  <div
+    class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none"
+  >
+    <div
+      class="absolute top-1/2 left-0 -translate-y-1/2 w-[500px] h-[500px] bg-blue-900/20 rounded-full blur-[100px]"
+    >
+    </div>
+    <div
+      class="absolute bottom-0 right-0 w-[500px] h-[500px] bg-purple-900/10 rounded-full blur-[100px]"
+    >
+    </div>
+  </div>
+
+  <div class="container mx-auto px-6 relative z-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24">
+      <!-- Left Content -->
+      <div class="lg:col-span-5 flex flex-col justify-center">
+        <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
+          Frequently Asked Questions
+        </h2>
+        <p class="text-gray-400 text-xl mb-12 leading-relaxed">
+          Lorem Ipsum Dolor Sit Amet Consectetur. Quam Parturient Tellus Sed
+          Diam Ornare Mallis Arcu. Laoreet Massa Adipiscing Porta Quis.
+        </p>
+
+        <!-- CTA Card -->
+        <div
+          class="relative overflow-hidden rounded-2xl p-8 border border-white/10"
+        >
+          <!-- Card Background -->
+          <div
+            class="absolute inset-0 bg-gradient-to-br from-blue-900/80 to-black z-0"
+          >
+          </div>
+          <div
+            class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 z-0"
+          >
+          </div>
+
+          <div class="relative z-10 text-center">
+            <h3 class="text-3xl font-bold text-white mb-2">
+              Still have questions?
+            </h3>
+            <p class="text-blue-200 text-lg mb-6">
+              Book A Call With Our Friendly Team To Get All Your Questions And
+              Queries Answered.
+            </p>
+            <button
+              class="bg-theme hover:bg-blue-700 text-white font-medium py-3 px-6 rounded-full transition-colors duration-300"
+            >
+              Talk To Our Team For Your Query
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Accordion -->
+      <div class="lg:col-span-7 flex flex-col gap-4">
+        {
+          [1, 2, 3, 4, 5, 6, 7].map((item) => (
+            <div class="group faq-item">
+              <button
+                class="faq-button w-full flex items-center justify-between p-5 rounded-xl bg-white/5 border border-white/5 hover:border-white/10 hover:bg-white/[0.07] transition-all duration-300 text-left cursor-pointer"
+                aria-expanded="false"
+              >
+                <span class="text-gray-200 text-xl">
+                  Lorem Ipsum Dolor Sit Amet Consectetur.?
+                </span>
+                <svg
+                  class="faq-icon w-5 h-5 text-gray-400 transform transition-transform duration-300"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M19 9l-7 7-7-7"
+                  />
+                </svg>
+              </button>
+              <div class="faq-answer grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out">
+                <div class="overflow-hidden">
+                  <div class="p-5 pt-0 text-gray-400 text-lg leading-relaxed border-x border-b border-white/5 rounded-b-xl bg-white/5 -mt-2 pt-6">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
+                    do eiusmod tempor incididunt ut labore et dolore magna
+                    aliqua. Ut enim ad minim veniam, quis nostrud exercitation
+                    ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const faqButtons = document.querySelectorAll(".faq-button");
+
+  faqButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const item = button.closest(".faq-item");
+      if (!item) return;
+
+      const answer = item.querySelector(".faq-answer");
+      const icon = item.querySelector(".faq-icon");
+      if (!answer || !icon) return;
+
+      const isExpanded = button.getAttribute("aria-expanded") === "true";
+
+      // Close all others
+      document.querySelectorAll(".faq-button").forEach((otherButton) => {
+        if (otherButton !== button) {
+          otherButton.setAttribute("aria-expanded", "false");
+          const otherItem = otherButton.closest(".faq-item");
+          if (otherItem) {
+            const otherAnswer = otherItem.querySelector(".faq-answer");
+            const otherIcon = otherItem.querySelector(".faq-icon");
+
+            if (otherAnswer) {
+              otherAnswer.classList.remove("grid-rows-[1fr]");
+              otherAnswer.classList.add("grid-rows-[0fr]");
+            }
+            if (otherIcon) {
+              otherIcon.classList.remove("rotate-180");
+            }
+          }
+          otherButton.classList.remove("rounded-t-xl", "bg-white/10");
+          otherButton.classList.add("rounded-xl");
+        }
+      });
+
+      button.setAttribute("aria-expanded", (!isExpanded).toString());
+
+      if (!isExpanded) {
+        answer.classList.remove("grid-rows-[0fr]");
+        answer.classList.add("grid-rows-[1fr]");
+        icon.classList.add("rotate-180");
+        // Style adjustments for active state
+        button.classList.remove("rounded-xl");
+        button.classList.add("rounded-t-xl", "bg-white/10");
+      } else {
+        answer.classList.remove("grid-rows-[1fr]");
+        answer.classList.add("grid-rows-[0fr]");
+        icon.classList.remove("rotate-180");
+        // Revert styles
+        button.classList.add("rounded-xl");
+        button.classList.remove("rounded-t-xl", "bg-white/10");
+      }
+    });
+  });
+</script>

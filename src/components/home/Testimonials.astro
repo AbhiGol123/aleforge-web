@@ -1,0 +1,140 @@
+---
+const testimonials = [
+  {
+    name: "Jon Blackburn",
+    role: "Co-Founder Of Gaminghub",
+    image: "https://i.pravatar.cc/150?u=jon",
+    content:
+      "I've Been Running A Rust Community For A While, And Finding A Stable Server Host Has Always Been A Challenge. Since Switching To AleForge, Our Players Noticed The Difference Immediately — No Lag Spikes, Fast Connections, And Reliable Uptime. Plus, Their Support Team Actually Understands The Game And Helped Us Configure Custom Settings Perfectly.",
+  },
+  {
+    name: "Sarah Jenkins",
+    role: "Server Owner, Rustopia",
+    image: "https://i.pravatar.cc/150?u=sarah",
+    content:
+      "The performance difference was night and day. We moved our 200+ player server to AleForge and the rubber-banding completely stopped. Their control panel is intuitive, and the automated backups have saved us more than once. Best hosting decision we've made.",
+  },
+  {
+    name: "Mike Chen",
+    role: "Admin, Minecraft Legends",
+    image: "https://i.pravatar.cc/150?u=mike",
+    content:
+      "Support is actually helpful here. Unlike other hosts where you get canned responses, AleForge staff actually jumped into our server to help debug a mod conflict. That level of service is rare in this industry. Highly recommended for any serious server owner.",
+  },
+  {
+    name: "Alex Rivera",
+    role: "Founder, Valheim Warriors",
+    image: "https://i.pravatar.cc/150?u=alex",
+    content:
+      "We needed a host that could handle high player counts without choking. AleForge delivered. The hardware is top-tier, and the pricing is surprisingly competitive for the performance you get. Setup was instant, and we've had 100% uptime so far.",
+  },
+  {
+    name: "Emma Watson",
+    role: "Community Lead, Ark Survivors",
+    image: "https://i.pravatar.cc/150?u=emma",
+    content:
+      "Migration was seamless. The team helped us move all our save data and configs over without losing a single byte. The DDoS protection is also legit - we've been hit twice and the server didn't even blink. Solid service all around.",
+  },
+];
+
+// Duplicate the testimonials to create a seamless loop
+const allTestimonials = [...testimonials, ...testimonials];
+---
+
+<section class="py-24 pt-24 relative overflow-hidden" id="testimonials">
+  <!-- Background Elements -->
+  <div
+    class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none"
+  >
+    <div
+      class="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-[100px]"
+    >
+    </div>
+    <div
+      class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-[100px]"
+    >
+    </div>
+  </div>
+
+  <div class="container mx-auto px-6 relative z-10 mb-16">
+    <div class="text-center">
+      <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">
+        Trusted By <span class="">50,000+</span> Gamers Worldwide
+      </h2>
+    </div>
+  </div>
+
+  <!-- Full Width Marquee Slider -->
+  <div class="relative w-full overflow-hidden">
+    <!-- Gradient Masks for smooth fade at edges -->
+    <div
+      class="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-[#090A13] to-transparent z-20 pointer-events-none"
+    >
+    </div>
+    <div
+      class="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-[#090A13] to-transparent z-20 pointer-events-none"
+    >
+    </div>
+
+    <div class="flex gap-6 animate-marquee w-max hover:pause px-6">
+      {
+        allTestimonials.map((testimonial) => (
+          <div class="w-[400px] flex-shrink-0">
+            <div class="bg-[#13161C] border border-white/5 rounded-2xl p-8 hover:border-white/10 transition-all duration-300 h-full flex flex-col group hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-500/5">
+              <div class="flex items-center gap-4 mb-6">
+                <div class="w-12 h-12 rounded-full overflow-hidden bg-gray-800 ring-2 ring-white/5 group-hover:ring-blue-500/20 transition-all">
+                  <img
+                    src={testimonial.image}
+                    alt={testimonial.name}
+                    class="w-full h-full object-cover"
+                    loading="lazy"
+                  />
+                </div>
+                <div>
+                  <h3 class="text-white font-medium text-xl group-hover:text-blue-400 transition-colors">
+                    {testimonial.name}
+                  </h3>
+                  <p class="text-gray-400 text-md">{testimonial.role}</p>
+                </div>
+              </div>
+
+              <div class="flex gap-1 mb-4">
+                {[1, 2, 3, 4, 5].map(() => (
+                  <svg
+                    class="w-6 h-6 text-yellow-500 fill-current"
+                    viewBox="0 0 20 20"
+                  >
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                  </svg>
+                ))}
+              </div>
+
+              <p class="text-gray-400 leading-relaxed text-md">
+                "{testimonial.content}"
+              </p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  @keyframes marquee {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .animate-marquee {
+    animation: marquee 40s linear infinite;
+  }
+
+  .hover\:pause:hover {
+    animation-play-state: paused;
+  }
+</style>

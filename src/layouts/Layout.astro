@@ -1,0 +1,87 @@
+---
+import "../styles/global.css";
+
+interface Props {
+	title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+	<head>
+		<meta charset="UTF-8" />
+		<meta
+			name="description"
+			content="Aleforge - High Performance Game Server Hosting"
+		/>
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;600;700&display=swap"
+			rel="stylesheet"
+		/>
+		<style is:global>
+			:root {
+				--accent: 136, 58, 234;
+				--accent-light: 224, 204, 250;
+				--accent-dark: 49, 10, 101;
+				--accent-gradient: linear-gradient(
+					45deg,
+					rgb(var(--accent)),
+					rgb(var(--accent-light)) 30%,
+					white 60%
+				);
+
+				/* Theme Colors */
+				--primary-blue: #3b82f6; /* blue-500 */
+				--primary-blue-rgb: 59, 130, 246;
+
+				--primary-copper: #a05e2c;
+				--primary-copper-rgb: 160, 94, 44;
+
+				/* Default to blue */
+				--theme-color: var(--primary-blue);
+				--theme-color-rgb: var(--primary-blue-rgb);
+			}
+
+			/* Copper Theme Override */
+			body.theme-copper {
+				--theme-color: var(--primary-copper);
+				--theme-color-rgb: var(--primary-copper-rgb);
+			}
+
+			/* Global color utility class that uses the variable */
+			.text-theme {
+				color: var(--theme-color);
+			}
+
+			.bg-theme {
+				background-color: var(--theme-color);
+			}
+
+			.border-theme {
+				border-color: var(--theme-color);
+			}
+
+			.hover-theme {
+				color: var(--theme-color);
+			}
+
+			.shadow-theme {
+				--tw-shadow-color: var(--theme-color);
+				--tw-shadow: var(--tw-shadow-colored);
+			}
+		</style>
+	</head>
+	<body
+		class="bg-[#090A13] text-white font-['Ubuntu',sans-serif] antialiased overflow-x-hidden"
+	>
+		<slot />
+	</body>
+</html>
